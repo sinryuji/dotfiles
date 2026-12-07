@@ -16,7 +16,9 @@ vim.pack.add({
   { src = 'https://github.com/nvim-lualine/lualine.nvim', name = 'lualine' },
   { src = 'https://github.com/nvim-mini/mini.pairs', name = 'minipairs' },
   { src = 'https://github.com/folke/trouble.nvim', name = 'trouble' },
-  { src = 'https://github.com/nvimdev/template.nvim', name = 'template' }
+  { src = 'https://github.com/nvimdev/template.nvim', name = 'template' },
+  { src = 'https://github.com/saghen/blink.lib'},
+  { src = 'https://github.com/saghen/blink.cmp.git', name = 'blink' }
 })
 
 -- bufferlne
@@ -81,4 +83,25 @@ require('trouble').setup()
 
 require("template").setup({
   temp_dir = vim.fn.stdpath("config") .. "/templates",
+})
+
+require("blink.cmp").setup({
+  keymap = { preset = "super-tab" },
+
+  appearance = {
+    nerd_font_variant = "mono",
+  },
+
+  completion = {
+    documentation = { auto_show = true, auto_show_delay_ms = 300 },
+    list = { selection = { preselect = true, auto_insert = false } },
+  },
+
+  signature = { enabled = true },
+
+  sources = {
+    default = { "lsp", "path", "snippets", "buffer" },
+  },
+
+  fuzzy = { implementation = "lua" },
 })
