@@ -18,13 +18,14 @@ vim.pack.add({
   { src = 'https://github.com/folke/trouble.nvim', name = 'trouble' },
   { src = 'https://github.com/nvimdev/template.nvim', name = 'template' },
   { src = 'https://github.com/saghen/blink.lib'},
-  { src = 'https://github.com/saghen/blink.cmp.git', name = 'blink' }
+  { src = 'https://github.com/saghen/blink.cmp.git', name = 'blink' },
+  { src = "https://github.com/nvimdev/lspsaga.nvim", name = 'lspsaga' },
 })
 
 -- bufferlne
 require('bufferline').setup()
 
-require('noice').setup()
+require("noice").setup()
 
 require('gitsigns').setup({ 
   current_line_blame = true 
@@ -62,7 +63,17 @@ require('snacks').setup({
 
 vim.notify = require('notify')
 
-require('lualine').setup()
+require("lualine").setup({
+    sections = {
+        lualine_x = {
+            {
+                require("noice").api.status.mode.get,
+                cond = require("noice").api.status.mode.has,
+                color = { fg = "#ff9e64" },
+            },
+        },
+    },
+})
 
 require('mini.pairs').setup()
 
@@ -104,4 +115,15 @@ require("blink.cmp").setup({
   },
 
   fuzzy = { implementation = "lua" },
+})
+
+require("lspsaga").setup({
+    ui = {
+        border = "rounded",
+    },
+
+    definition = {
+        width = 0.65,
+        height = 0.5,
+    },
 })
